@@ -6,11 +6,6 @@
 
     <ion-title>My Favorites</ion-title>
 
-    <ion-buttons slot="end">
-      <ion-button fill="clear">
-        <ion-icon name="search-outline" slot="icon-only"></ion-icon>
-      </ion-button>
-    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -22,11 +17,20 @@
     <span>Your favorite songs are saved here</span>
   </div>
 
+  <!-- Search Bar -->
+  <div class="search-container">
+    <ion-searchbar
+      placeholder="Search by title, artist, mood, or instrument"
+      [value]="searchQuery"
+      (ionInput)="onSearchChange($event)">
+    </ion-searchbar>
+  </div>
+
   <!-- Favorites List -->
-  <div *ngIf="favoriteSongs.length > 0" class="favorites-list">
+  <div *ngIf="filteredSongs.length > 0" class="favorites-list">
     <div 
       class="favorite-card" 
-      *ngFor="let song of favoriteSongs" 
+      *ngFor="let song of filteredSongs" 
       (click)="viewSong(song)">
       
       <img 
@@ -58,6 +62,13 @@
         <ion-icon name="trash-outline" color="danger"></ion-icon>
       </ion-button>
     </div>
+  </div>
+
+  <!-- No Search Results -->
+  <div *ngIf="favoriteSongs.length > 0 && filteredSongs.length === 0" class="no-favorites">
+    <ion-icon name="search-outline"></ion-icon>
+    <h3>No results found</h3>
+    <p>Try a different search term</p>
   </div>
 
   <!-- Empty State -->

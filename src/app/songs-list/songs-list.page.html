@@ -9,12 +9,7 @@
     <ion-title>
       <div class="title-main">Mood Music</div>
     </ion-title>
-
-    <ion-buttons slot="end">
-      <ion-button fill="clear">
-        <ion-icon name="search-outline" slot="icon-only"></ion-icon>
-      </ion-button>
-    </ion-buttons>
+ 
   </ion-toolbar>
 </ion-header>
 
@@ -30,6 +25,15 @@
       <span class="emoji">{{ getInstrumentEmoji(selectedInstrument) }}</span>
       Instrument: {{ selectedInstrument }}
     </span>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-container">
+    <ion-searchbar
+      placeholder="Search by title, artist, mood, or instrument"
+      [value]="searchQuery"
+      (ionInput)="onSearchChange($event)">
+    </ion-searchbar>
   </div>
 
   <!-- Title -->
