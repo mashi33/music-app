@@ -64,6 +64,11 @@ html {
   scroll-behavior: smooth;
 }
 
+ion-content {
+  --overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 /* ===== Custom Animations ===== */
 @keyframes fadeIn {
   from {

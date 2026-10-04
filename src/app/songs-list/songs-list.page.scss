@@ -30,6 +30,31 @@
   margin-bottom: 18px;
 }
 
+.search-container {
+  padding: 8px 16px 12px;
+}
+
+ion-searchbar {
+  --background: rgba(142, 142, 147, 0.12);
+  --border-radius: 12px;
+  --box-shadow: none;
+  --placeholder-color: #8e8e93;
+  --icon-color: #8e8e93;
+  --clear-button-color: #8e8e93;
+  --color: #393939;
+  padding-inline: 0;
+
+  input.searchbar-input {
+    color: #000000 !important;
+    caret-color: #000000;          
+  }
+}
+
+ion-searchbar.searchbar-has-focus {
+  --background: #ffffff;
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
 .filter-chip {
   display: inline-flex;
   align-items: center;

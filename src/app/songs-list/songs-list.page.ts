@@ -21,6 +21,7 @@ export class SongsListPage implements OnInit {
   selectedInstrument: string | null = null;
   filteredSongs: Song[] = [];
   allSongs: Song[] = songsData as Song[];
+  searchQuery: string = '';
 
   constructor(
     private route: ActivatedRoute,
@@ -39,15 +40,30 @@ export class SongsListPage implements OnInit {
   }
 
   goBack() {
-    // Previous page එකට යනවා
     this.location.back();
+  }
+
+  onSearchChange(event: any) {
+    this.searchQuery = event.detail.value || '';
+    this.filterSongs();
   }
 
   filterSongs() {
     this.filteredSongs = this.allSongs.filter(song => {
       const matchMood = this.selectedMood ? song.mood === this.selectedMood : true;
       const matchInst = this.selectedInstrument ? song.instrument === this.selectedInstrument : true;
-      return matchMood && matchInst;
+      
+      if (!this.searchQuery) {
+        return matchMood && matchInst;
+      }
+      
+      const searchLower = this.searchQuery.toLowerCase();
+      const matchTitle = song.title.toLowerCase().includes(searchLower);
+      const matchArtist = song.artist?.toLowerCase().includes(searchLower);
+      const matchMoodSearch = song.mood.toLowerCase().includes(searchLower);
+      const matchInstrumentSearch = song.instrument.toLowerCase().includes(searchLower);
+      
+      return matchMood && matchInst && (matchTitle || matchArtist || matchMoodSearch || matchInstrumentSearch);
     });
   }
 

@@ -17,6 +17,8 @@ import { FavoritesService } from '../services/favorites.service';
 })
 export class FavoritesPage implements OnInit {
   favoriteSongs: Song[] = [];
+  filteredSongs: Song[] = [];
+  searchQuery: string = '';
 
   constructor(
     private router: Router,
@@ -31,6 +33,26 @@ export class FavoritesPage implements OnInit {
 
   loadFavorites() {
     this.favoriteSongs = this.favoritesService.getFavorites() as Song[];
+    this.filteredSongs = [...this.favoriteSongs];
+  }
+
+  onSearchChange(event: any) {
+    this.searchQuery = event.detail.value || '';
+    this.filterFavorites();
+  }
+
+  filterFavorites() {
+    if (!this.searchQuery) {
+      this.filteredSongs = [...this.favoriteSongs];
+    } else {
+      const searchLower = this.searchQuery.toLowerCase();
+      this.filteredSongs = this.favoriteSongs.filter(song => 
+        song.title.toLowerCase().includes(searchLower) ||
+        song.artist?.toLowerCase().includes(searchLower) ||
+        song.mood.toLowerCase().includes(searchLower) ||
+        song.instrument.toLowerCase().includes(searchLower)
+      );
+    }
   }
 
   viewSong(song: Song) {
