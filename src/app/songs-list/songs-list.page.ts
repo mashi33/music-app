@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { addIcons } from 'ionicons';
-import { searchOutline, chevronForward, musicalNotesOutline } from 'ionicons/icons';
+import { searchOutline, chevronForward, musicalNotesOutline, arrowBack } from 'ionicons/icons';
 import songsData from '../../data/songs.json';
 import { Song } from '../../models/song.model';
 
@@ -24,18 +24,23 @@ export class SongsListPage implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private location: Location
   ) {
-    addIcons({ searchOutline, chevronForward, musicalNotesOutline });
+    addIcons({ searchOutline, chevronForward, musicalNotesOutline, arrowBack });
   }
 
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
-      // Only take the real values — no forced defaults
       this.selectedMood = params['mood'] || null;
       this.selectedInstrument = params['instrument'] || null;
       this.filterSongs();
     });
+  }
+
+  goBack() {
+    // Previous page එකට යනවා
+    this.location.back();
   }
 
   filterSongs() {
@@ -47,17 +52,17 @@ export class SongsListPage implements OnInit {
   }
 
   viewSong(song: Song) {
-  const queryParams: any = {};
+    const queryParams: any = {};
 
-  if (this.selectedMood) {
-    queryParams.mood = this.selectedMood;
-  }
-  if (this.selectedInstrument) {
-    queryParams.instrument = this.selectedInstrument;
-  }
+    if (this.selectedMood) {
+      queryParams.mood = this.selectedMood;
+    }
+    if (this.selectedInstrument) {
+      queryParams.instrument = this.selectedInstrument;
+    }
 
-  this.router.navigate(['/song-detail', song.id], { queryParams });
-}
+    this.router.navigate(['/song-detail', song.id], { queryParams });
+  }
 
   getMoodEmoji(mood: string | null): string {
     if (!mood) return '🎵';

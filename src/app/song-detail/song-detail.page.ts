@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { addIcons } from 'ionicons';
@@ -12,7 +12,7 @@ import {
   happyOutline, 
   musicalNotesOutline, 
   timeOutline, 
-  chevronForward 
+  chevronForward , arrowBack
 } from 'ionicons/icons';
 import { Song } from '../../models/song.model';
 import { FavoritesService } from '../services/favorites.service';
@@ -52,7 +52,8 @@ private timeUpdateInterval: any;
     private route: ActivatedRoute,
     private router: Router,
     private favoritesService: FavoritesService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private location: Location
   ) {
     addIcons({ 
       heart, 
@@ -63,8 +64,14 @@ private timeUpdateInterval: any;
       happyOutline, 
       musicalNotesOutline, 
       timeOutline, 
-      chevronForward 
+      chevronForward,
+      arrowBack 
     });
+  }
+
+  goBack() {
+    // Previous page එකට යනවා
+    this.location.back();
   }
 
   ngOnInit() {
