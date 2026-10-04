@@ -1,0 +1,158 @@
+<ion-header [translucent]="true" class="detail-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home" text=""></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Song Details</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="toggleFavorite()">
+        <ion-icon [name]="isFavorite ? 'heart' : 'heart-outline'" 
+                  [color]="isFavorite ? 'danger' : 'light'" 
+                  slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="detail-content">
+
+  <div *ngIf="song; else noSong" class="detail-container">
+
+    <!-- Top Section: Album Art + Title -->
+    <div class="top-section">
+      <div class="album-wrapper">
+        <img [src]="song.image || 'assets/images/default-cover.jpg'" 
+             class="album-art" 
+             alt="album cover">
+        <div class="play-overlay" (click)="togglePlay()">
+          <ion-icon [name]="isPlaying ? 'pause' : 'play'"></ion-icon>
+        </div>
+      </div>
+
+      <div class="song-main-info">
+        <h1 class="song-title">{{ song.title }}</h1>
+        <p class="song-artist">{{ song.artist }}</p>
+
+        <div class="mood-instrument">
+          <span class="badge">
+            <span class="emoji">{{ getMoodEmoji(song.mood) }}</span>
+            {{ song.mood }}
+          </span>
+          <span class="separator">•</span>
+          <span class="badge">
+            <span class="emoji">{{ getInstrumentEmoji(song.instrument) }}</span>
+            {{ song.instrument }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <ion-button expand="block" class="play-btn" (click)="togglePlay()">
+        <ion-icon [name]="isPlaying ? 'pause' : 'play'" slot="start"></ion-icon>
+        {{ isPlaying ? 'Pause Track' : 'Play Track' }}
+      </ion-button>
+
+      <ion-button expand="block" 
+                  fill="outline" 
+                  class="favorite-btn"
+                  (click)="toggleFavorite()">
+        <ion-icon [name]="isFavorite ? 'heart' : 'heart-outline'" slot="start"></ion-icon>
+        {{ isFavorite ? 'Favorited' : 'Add to Favorites' }}
+      </ion-button>
+    </div>
+
+    <!-- Progress Bar -->
+<div class="progress-section" *ngIf="song">
+  <div class="time-row">
+    <span>{{ formatTime(currentTime) }}</span>
+    <span>{{ formatTime(duration) }}</span>
+  </div>
+
+  <ion-range
+    [value]="progress"
+    min="0"
+    max="100"
+    step="0.1"
+    (ionChange)="seek($event)"
+    class="progress-bar">
+  </ion-range>
+</div>
+
+    <!-- About This Song -->
+    <div class="section">
+      <h2 class="section-title">About This Song</h2>
+      <p class="about-text">
+        {{ song.description || 'A feel-good acoustic track that brings positive energy and sunshine to your day. Perfect for a happy mood and peaceful moments.' }}
+      </p>
+    </div>
+
+    <!-- Song Info Card -->
+    <div class="info-card">
+      <div class="info-row">
+        <div class="info-label">
+          <ion-icon name="person-outline"></ion-icon>
+          <span>Artist</span>
+        </div>
+        <div class="info-value">{{ song.artist }}</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">
+          <ion-icon name="happy-outline"></ion-icon>
+          <span>Mood</span>
+        </div>
+        <div class="info-value">{{ song.mood }}</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">
+          <ion-icon name="musical-notes-outline"></ion-icon>
+          <span>Instrument</span>
+        </div>
+        <div class="info-value">{{ song.instrument }}</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>Duration</span>
+        </div>
+        <div class="info-value">{{ song.duration || '3:12' }}</div>
+      </div>
+    </div>
+
+    <!-- Related Songs -->
+    <div class="section" *ngIf="relatedSongs.length > 0">
+      <h2 class="section-title">Related Songs</h2>
+
+      <div class="related-list">
+        <div class="related-item" 
+             *ngFor="let related of relatedSongs" 
+             (click)="viewSong(related)">
+          <img [src]="related.image || 'assets/images/default-cover.jpg'" 
+               class="related-image" 
+               alt="cover">
+          <div class="related-info">
+            <h4>{{ related.title }}</h4>
+            <p>{{ related.artist }} • {{ related.mood }} • {{ related.instrument }}</p>
+          </div>
+          <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Empty State -->
+  <ng-template #noSong>
+    <div class="empty-state">
+      <ion-icon name="musical-notes-outline"></ion-icon>
+      <p>Song not found.</p>
+    </div>
+  </ng-template>
+
+</ion-content>

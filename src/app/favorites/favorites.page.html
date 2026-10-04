@@ -1,0 +1,70 @@
+<ion-header [translucent]="true" class="favorites-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>My Favorites</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear">
+        <ion-icon name="search-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="favorites-content">
+
+  <!-- Subtitle -->
+  <div class="favorites-subtitle">
+    <ion-icon name="heart" color="primary"></ion-icon>
+    <span>Your favorite songs are saved here</span>
+  </div>
+
+  <!-- Favorites List -->
+  <div *ngIf="favoriteSongs.length > 0" class="favorites-list">
+    <div 
+      class="favorite-card" 
+      *ngFor="let song of favoriteSongs" 
+      (click)="viewSong(song)">
+      
+      <img 
+        [src]="song.image || 'assets/images/default-cover.jpg'" 
+        class="favorite-image" 
+        alt="cover">
+      
+      <div class="favorite-info">
+        <h3 class="favorite-title">{{ song.title }}</h3>
+        <p class="favorite-artist">{{ song.artist }}</p>
+        
+        <div class="tags">
+          <span class="tag">
+            <span class="emoji">{{ getMoodEmoji(song.mood) }}</span>
+            {{ song.mood }}
+          </span>
+          <span class="dot">•</span>
+          <span class="tag">
+            <span class="emoji">{{ getInstrumentEmoji(song.instrument) }}</span>
+            {{ song.instrument }}
+          </span>
+        </div>
+      </div>
+
+      <ion-button 
+        fill="clear" 
+        class="remove-btn" 
+        (click)="removeFavorite(song); $event.stopPropagation()">
+        <ion-icon name="trash-outline" color="danger"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="favoriteSongs.length === 0" class="no-favorites">
+    <ion-icon name="heart-outline"></ion-icon>
+    <h3>No favorite songs yet</h3>
+    <p>Start adding songs to your favorites!</p>
+  </div>
+
+</ion-content>

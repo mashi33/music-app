@@ -1,0 +1,24 @@
+/* ===== Custom Tab Bar ===== */
+.custom-tab-bar {
+  --background: white;
+  --border: 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+  height: 64px;
+  padding-bottom: env(safe-area-inset-bottom);
+
+  ion-tab-button {
+    --color: #94a3b8;
+    --color-selected: #3b82f6;
+    font-size: 0.75rem;
+
+    ion-icon {
+      font-size: 1.4rem;
+      margin-bottom: 2px;
+    }
+  }
+}
+
+/* ===== Tab Content ===== */
+ion-tabs {
+  background: #f0f4ff;
+}

@@ -1,0 +1,76 @@
+<ion-header [translucent]="true" class="list-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home" text=""></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>
+      <div class="title-main">Mood Music</div>
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear">
+        <ion-icon name="search-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="list-content">
+
+  <!-- Active Filters (only show chips that are actually selected) -->
+  <div class="filters-row" *ngIf="selectedMood || selectedInstrument">
+    <span class="filter-chip mood-chip" *ngIf="selectedMood">
+      <span class="emoji">{{ getMoodEmoji(selectedMood) }}</span>
+      Mood: {{ selectedMood }}
+    </span>
+    <span class="filter-chip instrument-chip" *ngIf="selectedInstrument">
+      <span class="emoji">{{ getInstrumentEmoji(selectedInstrument) }}</span>
+      Instrument: {{ selectedInstrument }}
+    </span>
+  </div>
+
+  <!-- Title -->
+  <div class="section-header">
+    <h2>
+      <ng-container *ngIf="selectedMood || selectedInstrument; else allSongsTitle">
+        Filtered Songs ({{ filteredSongs.length }})
+      </ng-container>
+      <ng-template #allSongsTitle>
+        All Songs ({{ filteredSongs.length }})
+      </ng-template>
+    </h2>
+  </div>
+
+  <!-- Songs List -->
+  <div class="songs-list" *ngIf="filteredSongs.length > 0; else noSongs">
+    <div 
+      class="song-item" 
+      *ngFor="let song of filteredSongs" 
+      (click)="viewSong(song)">
+      
+      <img 
+        [src]="song.image || 'assets/images/default-cover.jpg'" 
+        class="song-image" 
+        alt="cover">
+
+      <div class="song-info">
+        <h3 class="song-title">{{ song.title }}</h3>
+        <p class="song-meta">
+          {{ song.artist }} • {{ song.mood }} • {{ song.instrument }}
+        </p>
+      </div>
+
+      <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <ng-template #noSongs>
+    <div class="empty-state">
+      <ion-icon name="musical-notes-outline"></ion-icon>
+      <p>No songs found for this selection.</p>
+    </div>
+  </ng-template>
+
+</ion-content>

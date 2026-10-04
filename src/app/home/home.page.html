@@ -1,0 +1,117 @@
+<ion-header [translucent]="true" class="home-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-icon name="musical-notes" class="header-logo"></ion-icon>
+    </ion-buttons>
+
+    <ion-title class="header-title">
+      <div class="title-main">Mood Music</div>
+      <div class="title-sub">Find Your Sound, Match Your Mood</div>
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear">
+        <ion-icon name="search-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">Choose Your Mood & Instrument</h1>
+      <p class="hero-subtitle">Discover the perfect music for your vibe</p>
+
+      <!-- Mood & Instrument Selectors -->
+      <div class="selectors-row">
+        <div class="selector-card">
+          <div class="selector-label">
+            <span class="emoji">😊</span>
+            <span>Mood</span>
+          </div>
+          <ion-select
+            [value]="selectedMood"
+            interface="popover"
+            placeholder="Select Mood"
+            class="custom-select"
+            (ionChange)="onMoodChange($event)">
+            <ion-select-option value="Happy">😊 Happy</ion-select-option>
+            <ion-select-option value="Sad">😢 Sad</ion-select-option>
+            <ion-select-option value="Chill">🍃 Chill</ion-select-option>
+            <ion-select-option value="Focus">🎯 Focus</ion-select-option>
+          </ion-select>
+        </div>
+
+        <div class="selector-card">
+          <div class="selector-label">
+            <span class="emoji">🎸</span>
+            <span>Instrument</span>
+          </div>
+          <ion-select
+            [value]="selectedInstrument"
+            interface="popover"
+            placeholder="Select Instrument"
+            class="custom-select"
+            (ionChange)="onInstrumentChange($event)">
+            <ion-select-option value="Guitar">🎸 Guitar</ion-select-option>
+            <ion-select-option value="Piano">🎹 Piano</ion-select-option>
+            <ion-select-option value="Flute">🪈 Flute</ion-select-option>
+            <ion-select-option value="Violin">🎻 Violin</ion-select-option>
+          </ion-select>
+        </div>
+      </div>
+
+      <ion-button
+        expand="block"
+        class="find-songs-btn"
+        (click)="findSongs()">
+        <ion-icon name="search" slot="start"></ion-icon>
+        Find Songs
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Popular Moods -->
+  <div class="section">
+    <h2 class="section-title">Popular Moods</h2>
+    <div class="pills-row">
+      <button class="pill mood-happy" (click)="selectMood('Happy')">
+        <span>😊</span> Happy
+      </button>
+      <button class="pill mood-sad" (click)="selectMood('Sad')">
+        <span>😢</span> Sad
+      </button>
+      <button class="pill mood-chill" (click)="selectMood('Chill')">
+        <span>🍃</span> Chill
+      </button>
+      <button class="pill mood-focus" (click)="selectMood('Focus')">
+        <span>🎯</span> Focus
+      </button>
+    </div>
+  </div>
+
+  <!-- Popular Instruments -->
+  <div class="section">
+    <h2 class="section-title">Popular Instruments</h2>
+    <div class="pills-row">
+      <button class="pill instrument" (click)="selectInstrument('Piano')">
+        <span>🎹</span> Piano
+      </button>
+      <button class="pill instrument" (click)="selectInstrument('Guitar')">
+        <span>🎸</span> Guitar
+      </button>
+      <button class="pill instrument" (click)="selectInstrument('Flute')">
+        <span>🪈</span> Flute
+      </button>
+      <button class="pill instrument" (click)="selectInstrument('Violin')">
+        <span>🎻</span> Violin
+      </button>
+    </div>
+  </div>
+
+</ion-content>

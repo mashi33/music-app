@@ -1,0 +1,237 @@
+// ===== Header =====
+.home-header {
+  ion-toolbar {
+    --background: transparent;
+    --border-width: 0;
+    --color: white;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .header-logo {
+    font-size: 26px;
+    color: white;
+    margin-left: 8px;
+  }
+
+  .header-title {
+    text-align: left;
+    padding-left: 4px;
+
+    .title-main {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: white;
+    }
+
+    .title-sub {
+      font-size: 0.72rem;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-top: 1px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  ion-button {
+    --color: white;
+  }
+}
+
+// ===== Content & Hero Background =====
+.home-content {
+  --background: #f0f4ff;
+
+  .hero-section {
+    position: relative;
+    height: 420px;
+    background: linear-gradient(
+        180deg,
+        rgba(15, 40, 90, 0.55) 0%,
+        rgba(20, 60, 120, 0.35) 40%,
+        rgba(240, 244, 255, 0.95) 100%
+      ),
+      url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800') center/cover no-repeat;
+    border-radius: 0 0 28px 28px;
+    overflow: hidden;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(10, 30, 80, 0.45) 0%,
+      rgba(30, 80, 150, 0.25) 50%,
+      rgba(240, 244, 255, 0.85) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px 20px 28px;
+    text-align: center;
+    color: white;
+  }
+
+  .hero-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin: 12px 0 6px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    opacity: 0.95;
+    margin-bottom: 24px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+}
+
+// ===== Selectors =====
+.selectors-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.selector-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  padding: 10px 14px 8px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+
+  .selector-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 2px;
+
+    .emoji {
+      font-size: 1rem;
+    }
+  }
+
+  .custom-select {
+    --padding-start: 0;
+    --padding-end: 0;
+    --placeholder-color: #1f2937;
+    --placeholder-opacity: 1;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #111827;
+    width: 100%;
+  }
+}
+
+// ===== Find Songs Button =====
+.find-songs-btn {
+  --background: linear-gradient(90deg, #3b82f6, #6366f1);
+  --border-radius: 16px;
+  --box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+  height: 52px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin: 0;
+
+  ion-icon {
+    font-size: 1.3rem;
+    margin-right: 6px;
+  }
+}
+
+// ===== Sections =====
+.section {
+  padding: 20px 20px 8px;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 14px 0;
+}
+
+// ===== Pills =====
+.pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  span {
+    font-size: 1.05rem;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+// Mood colors (exact match to image)
+.mood-happy {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.mood-sad {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.mood-chill {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.mood-focus {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+// Instrument pills
+.instrument {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+// ===== Bottom Tab Bar =====
+.custom-tab-bar {
+  --background: white;
+  --border: 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+  height: 64px;
+  padding-bottom: env(safe-area-inset-bottom);
+
+  ion-tab-button {
+    --color: #94a3b8;
+    --color-selected: #3b82f6;
+    font-size: 0.75rem;
+
+    ion-icon {
+      font-size: 1.4rem;
+      margin-bottom: 2px;
+    }
+  }
+}
