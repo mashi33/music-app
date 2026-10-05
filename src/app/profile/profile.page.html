@@ -1,0 +1,46 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profile-content">
+
+  <!-- Profile Header -->
+  <div class="profile-header">
+    <div class="avatar">
+      <ion-icon name="person-circle-outline" class="avatar-icon"></ion-icon>
+    </div>
+    <h1 class="username">{{ username }}</h1>
+    <p class="user-label">Mood Music User</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-card">
+    <div class="stat-item" (click)="goToFavorites()">
+      <ion-icon name="heart-outline" class="stat-icon"></ion-icon>
+      <div class="stat-info">
+        <h3>{{ favoritesCount }}</h3>
+        <p>Favorites</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <div class="menu-section">
+    <div class="menu-item" (click)="goToFavorites()">
+      <ion-icon name="heart-outline" class="menu-icon"></ion-icon>
+      <span>My Favorites</span>
+      <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Logout Button -->
+  <div class="logout-section">
+    <ion-button expand="block" class="logout-btn" (click)="logout()">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      Logout
+    </ion-button>
+  </div>
+
+</ion-content>

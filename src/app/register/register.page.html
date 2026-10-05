@@ -1,0 +1,86 @@
+<ion-content [fullscreen]="true" class="register-content">
+
+  <div class="register-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <ion-icon name="musical-notes" class="hero-icon"></ion-icon>
+      <h1 class="hero-title">Create Account</h1>
+      <p class="hero-subtitle">Join us and discover your perfect music</p>
+    </div>
+  </div>
+
+  <div class="register-form">
+    <div class="form-card">
+      <h2 class="form-title">Sign Up</h2>
+
+      <!-- Username -->
+      <div class="input-group">
+        <ion-label class="input-label">Username</ion-label>
+        <div class="input-wrapper">
+          <ion-icon name="person-outline" class="input-icon"></ion-icon>
+          <ion-input
+            type="text"
+            placeholder="Enter your username"
+            [value]="username"
+            (ionInput)="onUsernameInput($event)"
+            class="custom-input">
+          </ion-input>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group">
+        <ion-label class="input-label">Password</ion-label>
+        <div class="input-wrapper">
+          <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Create a password"
+            [value]="password"
+            (ionInput)="onPasswordInput($event)"
+            class="custom-input">
+          </ion-input>
+          <ion-icon
+            [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+            class="toggle-password"
+            (click)="togglePassword()">
+          </ion-icon>
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="input-group">
+        <ion-label class="input-label">Confirm Password</ion-label>
+        <div class="input-wrapper">
+          <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+          <ion-input
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            placeholder="Confirm your password"
+            [value]="confirmPassword"
+            (ionInput)="onConfirmPasswordInput($event)"
+            class="custom-input">
+          </ion-input>
+          <ion-icon
+            [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
+            class="toggle-password"
+            (click)="toggleConfirmPassword()">
+          </ion-icon>
+        </div>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <ion-button expand="block" class="register-btn" (click)="register()">
+        Create Account
+      </ion-button>
+
+      <div class="login-link">
+        <span>Already have an account? </span>
+        <ion-button fill="clear" class="signin-btn" (click)="goToLogin()">
+          Sign In
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+</ion-content>
