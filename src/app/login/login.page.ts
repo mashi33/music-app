@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { addIcons } from 'ionicons';
 import { musicalNotes, personOutline, lockClosedOutline, eyeOutline, eyeOffOutline } from 'ionicons/icons';
+import { SupabaseService } from '../services/supabase.service';
 
 @Component({
   selector: 'app-login',
@@ -15,12 +16,16 @@ import { musicalNotes, personOutline, lockClosedOutline, eyeOutline, eyeOffOutli
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class LoginPage {
-  username: string = '';
+  email: string = '';
   password: string = '';
   showPassword: boolean = false;
   errorMessage: string = '';
+  isLoading: boolean = false;
 
-  constructor(private router: Router) {
+  constructor(
+    private router: Router,
+    private supabaseService: SupabaseService
+  ) {
     addIcons({ musicalNotes, personOutline, lockClosedOutline, eyeOutline, eyeOffOutline });
   }
 
@@ -28,41 +33,41 @@ export class LoginPage {
     this.showPassword = !this.showPassword;
   }
 
-  onUsernameInput(event: any) {
-    this.username = event.target?.value || event.detail?.value || '';
+  onEmailInput(event: any) {
+    this.email = event.target?.value || event.detail?.value || '';
   }
 
   onPasswordInput(event: any) {
     this.password = event.target?.value || event.detail?.value || '';
   }
 
-  login() {
+  async login() {
     this.errorMessage = '';
+    this.isLoading = true;
 
-    const user = this.username?.trim();
+    const email = this.email?.trim();
     const pass = this.password?.trim();
 
-    if (!user || !pass) {
+    if (!email || !pass) {
       this.errorMessage = 'Please fill all fields';
+      this.isLoading = false;
       return;
     }
 
-    // Get all registered users
-    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    try {
+      const { data, error } = await this.supabaseService.signIn(email, pass);
+      this.isLoading = false;
 
-    // Find matching user
-    const foundUser = users.find((u: any) => u.username === user && u.password === pass);
+      if (error) {
+        this.errorMessage = error.message || 'Login failed';
+        return;
+      }
 
-    if (!foundUser) {
-      this.errorMessage = 'Invalid username or password';
-      return;
+      this.router.navigateByUrl('/tabs/home');
+    } catch (err: any) {
+      this.isLoading = false;
+      this.errorMessage = err.message || 'Login failed';
     }
-
-    // Set current logged in user
-    localStorage.setItem('currentUser', user);
-
-    // Go to Home
-    this.router.navigateByUrl('/tabs/home');
   }
 
   goToRegister() {

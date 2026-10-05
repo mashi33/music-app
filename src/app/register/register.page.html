@@ -13,16 +13,16 @@
     <div class="form-card">
       <h2 class="form-title">Sign Up</h2>
 
-      <!-- Username -->
+      <!-- Email -->
       <div class="input-group">
-        <ion-label class="input-label">Username</ion-label>
+        <ion-label class="input-label">Email</ion-label>
         <div class="input-wrapper">
           <ion-icon name="person-outline" class="input-icon"></ion-icon>
           <ion-input
-            type="text"
-            placeholder="Enter your username"
-            [value]="username"
-            (ionInput)="onUsernameInput($event)"
+            type="email"
+            placeholder="Enter your email"
+            [value]="email"
+            (ionInput)="onEmailInput($event)"
             class="custom-input">
           </ion-input>
         </div>
@@ -70,15 +70,13 @@
 
       <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
 
-      <ion-button expand="block" class="register-btn" (click)="register()">
-        Create Account
+      <ion-button expand="block" class="register-btn" [disabled]="isLoading" (click)="register()">
+        {{ isLoading ? 'Creating account...' : 'Create Account' }}
       </ion-button>
 
       <div class="login-link">
         <span>Already have an account? </span>
-        <ion-button fill="clear" class="signin-btn" (click)="goToLogin()">
-          Sign In
-        </ion-button>
+        <a (click)="goToLogin()" class="link-btn">Sign In</a>
       </div>
     </div>
   </div>

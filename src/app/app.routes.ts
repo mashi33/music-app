@@ -2,17 +2,13 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-  path: 'login',
-  loadComponent: () => import('./login/login.page').then(m => m.LoginPage)
-},
-{
-  path: 'register',
-  loadComponent: () => import('./register/register.page').then(m => m.RegisterPage)
-},
-{
-  path: 'profile',
-  loadComponent: () => import('./profile/profile.page').then(m => m.ProfilePage)
-},
+    path: 'login',
+    loadComponent: () => import('./login/login.page').then(m => m.LoginPage)
+  },
+  {
+    path: 'register',
+    loadComponent: () => import('./register/register.page').then(m => m.RegisterPage)
+  },
   {
     path: 'tabs',
     loadComponent: () => import('./tabs/tabs.page').then(m => m.TabsPage),
@@ -25,7 +21,10 @@ export const routes: Routes = [
         path: 'favorites',
         loadComponent: () => import('./favorites/favorites.page').then(m => m.FavoritesPage)
       },
-      
+      {
+        path: 'profile',
+        loadComponent: () => import('./profile/profile.page').then(m => m.ProfilePage)
+      },
       {
         path: '',
         redirectTo: 'home',
@@ -34,9 +33,9 @@ export const routes: Routes = [
     ]
   },
   {
-  path: 'songs-list',
-  loadComponent: () => import('./songs-list/songs-list.page').then(m => m.SongsListPage)
-},
+    path: 'songs-list',
+    loadComponent: () => import('./songs-list/songs-list.page').then(m => m.SongsListPage)
+  },
   {
     path: 'song-detail/:id',
     loadComponent: () => import('./song-detail/song-detail.page').then(m => m.SongDetailPage)

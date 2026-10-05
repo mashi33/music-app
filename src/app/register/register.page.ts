@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { addIcons } from 'ionicons';
 import { musicalNotes, personOutline, lockClosedOutline, eyeOutline, eyeOffOutline } from 'ionicons/icons';
+import { SupabaseService } from '../services/supabase.service';
 
 @Component({
   selector: 'app-register',
@@ -15,14 +16,18 @@ import { musicalNotes, personOutline, lockClosedOutline, eyeOutline, eyeOffOutli
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class RegisterPage {
-  username: string = '';
+  email: string = '';
   password: string = '';
   confirmPassword: string = '';
   showPassword: boolean = false;
   showConfirmPassword: boolean = false;
   errorMessage: string = '';
+  isLoading: boolean = false;
 
-  constructor(private router: Router) {
+  constructor(
+    private router: Router,
+    private supabaseService: SupabaseService
+  ) {
     addIcons({ musicalNotes, personOutline, lockClosedOutline, eyeOutline, eyeOffOutline });
   }
 
@@ -34,8 +39,8 @@ export class RegisterPage {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
 
-  onUsernameInput(event: any) {
-    this.username = event.target?.value || event.detail?.value || '';
+  onEmailInput(event: any) {
+    this.email = event.target?.value || event.detail?.value || '';
   }
 
   onPasswordInput(event: any) {
@@ -46,51 +51,46 @@ export class RegisterPage {
     this.confirmPassword = event.target?.value || event.detail?.value || '';
   }
 
-  register() {
+  async register() {
     this.errorMessage = '';
+    this.isLoading = true;
 
-    const user = this.username?.trim();
+    const email = this.email?.trim();
     const pass = this.password?.trim();
     const confirm = this.confirmPassword?.trim();
 
-    if (!user || !pass || !confirm) {
+    if (!email || !pass || !confirm) {
       this.errorMessage = 'Please fill all fields';
+      this.isLoading = false;
       return;
     }
 
     if (pass !== confirm) {
       this.errorMessage = 'Passwords do not match';
+      this.isLoading = false;
       return;
     }
 
-    if (pass.length < 4) {
-      this.errorMessage = 'Password must be at least 4 characters';
+    if (pass.length < 6) {
+      this.errorMessage = 'Password must be at least 6 characters';
+      this.isLoading = false;
       return;
     }
 
-    // Get existing users
-    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    try {
+      const { data, error } = await this.supabaseService.signUp(email, pass);
+      this.isLoading = false;
 
-    // Check if username already exists
-    const exists = users.find((u: any) => u.username === user);
-    if (exists) {
-      this.errorMessage = 'Username already exists';
-      return;
+      if (error) {
+        this.errorMessage = error.message || 'Registration failed';
+        return;
+      }
+
+      this.router.navigateByUrl('/tabs/home');
+    } catch (err: any) {
+      this.isLoading = false;
+      this.errorMessage = err.message || 'Registration failed';
     }
-
-    // Add new user
-    users.push({
-      username: user,
-      password: pass
-    });
-
-    localStorage.setItem('users', JSON.stringify(users));
-
-    // Set current logged in user
-    localStorage.setItem('currentUser', user);
-
-    // Go to Home
-    this.router.navigateByUrl('/tabs/home');
   }
 
   goToLogin() {

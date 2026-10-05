@@ -11,6 +11,7 @@ import {
   settingsOutline
 } from 'ionicons/icons';
 import { FavoritesService } from '../services/favorites.service';
+import { SupabaseService } from '../services/supabase.service';
 
 @Component({
   selector: 'app-profile',
@@ -23,11 +24,14 @@ import { FavoritesService } from '../services/favorites.service';
 export class ProfilePage implements OnInit {
 
   username: string = 'Guest';
+  email: string = '';
   favoritesCount: number = 0;
+  isLoading: boolean = false;
 
   constructor(
     private router: Router,
-    private favoritesService: FavoritesService
+    private favoritesService: FavoritesService,
+    private supabaseService: SupabaseService
   ) {
     addIcons({ 
       personCircleOutline, 
@@ -46,18 +50,36 @@ export class ProfilePage implements OnInit {
     this.loadUserData();
   }
 
-  loadUserData() {
-    const currentUser = localStorage.getItem('currentUser');
-    this.username = currentUser || 'Guest';
+  async loadUserData() {
+    this.isLoading = true;
+    const user = await this.supabaseService.getCurrentUser();
+    
+    if (user) {
+      this.email = user.email || '';
+      // Get user profile from database
+      const { data } = await this.supabaseService.getUserProfile(user.id);
+      if (data) {
+        this.username = data.username || this.email.split('@')[0];
+      } else {
+        this.username = this.email.split('@')[0];
+      }
+    } else {
+      this.username = 'Guest';
+      this.email = '';
+    }
+    
     this.favoritesCount = this.favoritesService.getFavorites().length;
+    this.isLoading = false;
   }
 
   goToFavorites() {
     this.router.navigateByUrl('/tabs/favorites');
   }
 
-  logout() {
-    localStorage.removeItem('currentUser');
-    this.router.navigateByUrl('/login');
+  async logout() {
+    const { error } = await this.supabaseService.signOut();
+    if (!error) {
+      this.router.navigateByUrl('/login');
+    }
   }
 }
