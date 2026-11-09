@@ -23,12 +23,26 @@ export class RegisterPage {
   showConfirmPassword: boolean = false;
   errorMessage: string = '';
   isLoading: boolean = false;
+  isSupabaseConfigured: boolean = false;
 
   constructor(
     private router: Router,
     private supabaseService: SupabaseService
   ) {
     addIcons({ musicalNotes, personOutline, lockClosedOutline, eyeOutline, eyeOffOutline });
+    this.isSupabaseConfigured = this.checkSupabaseConfigured();
+  }
+
+  checkSupabaseConfigured(): boolean {
+    try {
+      const env = (window as any).environment || {};
+      return env.supabase?.url && 
+             env.supabase.url !== 'YOUR_SUPABASE_URL' &&
+             env.supabase?.key && 
+             env.supabase.key !== 'YOUR_SUPABASE_ANON_KEY';
+    } catch {
+      return false;
+    }
   }
 
   togglePassword() {
@@ -77,8 +91,17 @@ export class RegisterPage {
       return;
     }
 
+    if (this.isSupabaseConfigured) {
+      await this.registerWithSupabase(email, pass);
+    } else {
+      this.registerWithLocalStorage(email, pass);
+    }
+  }
+
+  async registerWithSupabase(email: string, password: string) {
     try {
-      const { data, error } = await this.supabaseService.signUp(email, pass);
+      const { data, error } = await this.supabaseService.signUp(email, password);
+
       this.isLoading = false;
 
       if (error) {
@@ -86,11 +109,35 @@ export class RegisterPage {
         return;
       }
 
+      // Store in localStorage for immediate profile display
+      localStorage.setItem('currentUser', email);
+      
+      // Successful registration
       this.router.navigateByUrl('/tabs/home');
-    } catch (err: any) {
+    } catch (error) {
+      console.error('Supabase registration error:', error);
+      this.errorMessage = 'Registration failed. Please try again.';
       this.isLoading = false;
-      this.errorMessage = err.message || 'Registration failed';
     }
+  }
+
+  registerWithLocalStorage(email: string, password: string) {
+    // Fallback to localStorage for demo
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const exists = users.find((u: any) => u.email === email);
+    
+    if (exists) {
+      this.errorMessage = 'Email already exists';
+      this.isLoading = false;
+      return;
+    }
+
+    users.push({ email, password });
+    localStorage.setItem('users', JSON.stringify(users));
+    localStorage.setItem('currentUser', email);
+    
+    this.isLoading = false;
+    this.router.navigateByUrl('/tabs/home');
   }
 
   goToLogin() {

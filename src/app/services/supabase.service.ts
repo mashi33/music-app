@@ -42,8 +42,18 @@ export class SupabaseService {
   }
 
   async getCurrentUser() {
-    const { data: { user } } = await this.supabase.auth.getUser();
-    return user;
+    try {
+      const { data: { user } } = await this.supabase.auth.getUser();
+      return user;
+    } catch (error) {
+      console.error('Error getting current user:', error);
+      return null;
+    }
+  }
+
+  async getSession() {
+    const { data: { session } } = await this.supabase.auth.getSession();
+    return session;
   }
 
   // Database Methods - Users Table

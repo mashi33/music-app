@@ -27,6 +27,7 @@ export class ProfilePage implements OnInit {
   email: string = '';
   favoritesCount: number = 0;
   isLoading: boolean = false;
+  isSupabaseConfigured: boolean = false;
 
   constructor(
     private router: Router,
@@ -40,6 +41,9 @@ export class ProfilePage implements OnInit {
       heartOutline,
       settingsOutline
     });
+    
+    // Check if Supabase is configured
+    this.isSupabaseConfigured = this.checkSupabaseConfigured();
   }
 
   ngOnInit() {
@@ -50,26 +54,70 @@ export class ProfilePage implements OnInit {
     this.loadUserData();
   }
 
+  checkSupabaseConfigured(): boolean {
+    try {
+      const env = (window as any).environment || {};
+      return env.supabase?.url && 
+             env.supabase.url !== 'YOUR_SUPABASE_URL' &&
+             env.supabase?.key && 
+             env.supabase.key !== 'YOUR_SUPABASE_ANON_KEY';
+    } catch {
+      return false;
+    }
+  }
+
   async loadUserData() {
     this.isLoading = true;
-    const user = await this.supabaseService.getCurrentUser();
     
-    if (user) {
-      this.email = user.email || '';
-      // Get user profile from database
-      const { data } = await this.supabaseService.getUserProfile(user.id);
-      if (data) {
-        this.username = data.username || this.email.split('@')[0];
-      } else {
-        this.username = this.email.split('@')[0];
-      }
-    } else {
-      this.username = 'Guest';
-      this.email = '';
+    // Always load from localStorage first (set during login/register)
+    this.loadFromLocalStorage();
+    
+    // If Supabase is configured, also try to get profile data
+    if (this.isSupabaseConfigured && this.email) {
+      await this.loadFromSupabase();
     }
     
     this.favoritesCount = this.favoritesService.getFavorites().length;
     this.isLoading = false;
+  }
+
+  async loadFromSupabase() {
+    console.log('Loading from Supabase...');
+    try {
+      const session = await this.supabaseService.getSession();
+      console.log('Current session:', session);
+      
+      if (session?.user) {
+        // Use Supabase email if available, otherwise keep localStorage email
+        this.email = session.user.email || this.email;
+        
+        const { data, error } = await this.supabaseService.getUserProfile(session.user.id);
+        console.log('User profile data:', data);
+        console.log('Profile error:', error);
+        
+        if (data && !error) {
+          this.username = data.username || this.email.split('@')[0];
+        } else {
+          this.username = this.email.split('@')[0];
+        }
+      }
+      // If no session, keep localStorage values
+    } catch (error) {
+      console.error('Error loading from Supabase:', error);
+      // Keep localStorage values on error
+    }
+  }
+
+  loadFromLocalStorage() {
+    console.log('Loading from localStorage...');
+    const currentUser = localStorage.getItem('currentUser');
+    if (currentUser) {
+      this.username = currentUser;
+      this.email = currentUser;
+    } else {
+      this.username = 'Guest';
+      this.email = '';
+    }
   }
 
   goToFavorites() {
@@ -77,8 +125,20 @@ export class ProfilePage implements OnInit {
   }
 
   async logout() {
-    const { error } = await this.supabaseService.signOut();
-    if (!error) {
+    // Always clear localStorage
+    localStorage.removeItem('currentUser');
+    
+    if (this.isSupabaseConfigured) {
+      try {
+        const { error } = await this.supabaseService.signOut();
+        if (!error) {
+          this.router.navigateByUrl('/login');
+        }
+      } catch (error) {
+        console.error('Supabase logout error:', error);
+        this.router.navigateByUrl('/login');
+      }
+    } else {
       this.router.navigateByUrl('/login');
     }
   }
