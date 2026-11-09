@@ -1,0 +1,64 @@
+<ion-content [fullscreen]="true" class="login-content">
+
+  <div class="login-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <ion-icon name="musical-notes" class="hero-icon"></ion-icon>
+      <h1 class="hero-title">Welcome Back</h1>
+      <p class="hero-subtitle">Sign in to continue your musical journey</p>
+    </div>
+  </div>
+
+  <div class="login-form">
+    <div class="form-card">
+      <h2 class="form-title">Login</h2>
+
+      <!-- Email -->
+      <div class="input-group">
+        <ion-label class="input-label">Email</ion-label>
+        <div class="input-wrapper">
+          <ion-icon name="person-outline" class="input-icon"></ion-icon>
+          <ion-input
+            type="email"
+            placeholder="Enter your email"
+            [value]="email"
+            (ionInput)="onEmailInput($event)"
+            class="custom-input">
+          </ion-input>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group">
+        <ion-label class="input-label">Password</ion-label>
+        <div class="input-wrapper">
+          <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Enter your password"
+            [value]="password"
+            (ionInput)="onPasswordInput($event)"
+            class="custom-input">
+          </ion-input>
+          <ion-icon
+            [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+            class="toggle-password"
+            (click)="togglePassword()">
+          </ion-icon>
+        </div>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <ion-button expand="block" class="login-btn" [disabled]="isLoading" (click)="login()">
+        {{ isLoading ? 'Signing in...' : 'Sign In' }}
+      </ion-button>
+
+      <div class="register-link">
+        <span>Don't have an account? </span>
+        <a (click)="goToRegister()" class="link-btn">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+</ion-content>
