@@ -109,11 +109,8 @@ export class RegisterPage {
         return;
       }
 
-      // Store in localStorage for immediate profile display
-      localStorage.setItem('currentUser', email);
-      
-      // Successful registration
-      this.router.navigateByUrl('/tabs/home');
+      // Successful registration - go to login page
+      this.router.navigateByUrl('/login');
     } catch (error) {
       console.error('Supabase registration error:', error);
       this.errorMessage = 'Registration failed. Please try again.';
@@ -134,10 +131,9 @@ export class RegisterPage {
 
     users.push({ email, password });
     localStorage.setItem('users', JSON.stringify(users));
-    localStorage.setItem('currentUser', email);
     
     this.isLoading = false;
-    this.router.navigateByUrl('/tabs/home');
+    this.router.navigateByUrl('/login');
   }
 
   goToLogin() {
