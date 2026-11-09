@@ -1,25 +1,75 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" class="profile-header">
   <ion-toolbar>
     <ion-title>Profile</ion-title>
+    <ion-buttons slot="end" *ngIf="!isEditMode">
+      <ion-button (click)="enableEditMode()">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="profile-content">
 
   <!-- Loading State -->
-  <div *ngIf="isLoading" class="loading-container" style="text-align: center; padding: 20px;">
+  <div *ngIf="isLoading" class="loading-container">
     <p>Loading profile...</p>
   </div>
 
   <div *ngIf="!isLoading">
-    <!-- Profile Header -->
-    <div class="profile-header">
-      <div class="avatar">
-        <ion-icon name="person-circle-outline" class="avatar-icon"></ion-icon>
+    <!-- Profile Hero Section -->
+    <div class="profile-hero">
+      <div class="hero-overlay"></div>
+      <div class="profile-header-content">
+        <div class="avatar" *ngIf="!isEditMode">
+          <img *ngIf="profilePicture" [src]="profilePicture" class="avatar-image" />
+          <ion-icon *ngIf="!profilePicture" name="person-circle-outline" class="avatar-icon"></ion-icon>
+        </div>
+        
+        <!-- Edit Mode - Profile Picture Upload -->
+        <div class="avatar-edit" *ngIf="isEditMode">
+          <img *ngIf="tempProfilePicture" [src]="tempProfilePicture" class="avatar-image" />
+          <ion-icon *ngIf="!tempProfilePicture" name="person-circle-outline" class="avatar-icon"></ion-icon>
+          <label class="camera-overlay">
+            <input type="file" accept="image/*" (change)="onFileChange($event)" style="display: none;">
+            <ion-icon name="camera-outline"></ion-icon>
+          </label>
+          <ion-icon *ngIf="tempProfilePicture" name="close-circle-outline" class="remove-picture" (click)="removeProfilePicture()"></ion-icon>
+        </div>
+
+        <!-- View Mode -->
+        <div *ngIf="!isEditMode">
+          <h1 class="username">{{ username }}</h1>
+          <p class="user-email" *ngIf="email">{{ email }}</p>
+          <p class="user-label" *ngIf="!email">Mood Music User</p>
+        </div>
+
+        <!-- Edit Mode -->
+        <div *ngIf="isEditMode" class="edit-form">
+          <ion-input
+            class="edit-input"
+            name="editUsername"
+            [(ngModel)]="editUsername"
+            placeholder="Username"
+            type="text">
+          </ion-input>
+          <ion-input
+            class="edit-input"
+            name="editEmail"
+            [(ngModel)]="editEmail"
+            placeholder="Email"
+            type="email">
+          </ion-input>
+          <div class="edit-buttons">
+            <ion-button size="small" fill="outline" (click)="cancelEdit()">
+              Cancel
+            </ion-button>
+            <ion-button size="small" (click)="saveProfile()">
+              Save
+            </ion-button>
+          </div>
+        </div>
       </div>
-      <h1 class="username">{{ username }}</h1>
-      <p class="user-email" *ngIf="email">{{ email }}</p>
-      <p class="user-label" *ngIf="!email">Mood Music User</p>
     </div>
 
     <!-- Stats -->

@@ -1,15 +1,56 @@
-.profile-content {
-  --background: #f4f5f8;
+// ===== Header =====
+.profile-header {
+  ion-toolbar {
+    --background: #1e3a8a;
+    --border-width: 0;
+    --color: white;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  ion-title {
+    color: white;
+    font-weight: 700;
+  }
 }
 
-.profile-header {
+// ===== Content =====
+.profile-content {
+  --background: #f0f4ff;
+}
+
+// ===== Profile Hero Section =====
+.profile-hero {
+  position: relative;
+  background: linear-gradient(
+      180deg,
+      rgba(15, 40, 90, 0.55) 0%,
+      rgba(20, 60, 120, 0.35) 40%,
+      rgba(240, 244, 255, 0.95) 100%
+    ),
+    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800') center/cover no-repeat;
+  border-radius: 0 0 28px 28px;
+  overflow: hidden;
+  padding: 40px 20px 30px;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 30, 80, 0.45) 0%,
+    rgba(30, 80, 150, 0.25) 50%,
+    rgba(240, 244, 255, 0.85) 100%
+  );
+}
+
+.profile-header-content {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 40px 20px 30px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  border-radius: 0 0 30px 30px;
 }
 
 .avatar {
@@ -21,6 +62,14 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 16px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .avatar-icon {
@@ -28,24 +77,96 @@
   color: white;
 }
 
+.avatar-edit {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+  cursor: pointer;
+
+  .camera-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+    border-radius: 50%;
+    z-index: 2;
+
+    ion-icon {
+      font-size: 32px;
+      color: white;
+    }
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .remove-picture {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 28px;
+    color: #ef4444;
+    background: white;
+    border-radius: 50%;
+    padding: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    z-index: 3;
+    border: 3px solid #ef4444;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+}
+
 .username {
-  font-size: 26px;
-  font-weight: 700;
-  margin: 0 0 4px 0;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.5px;
 }
 
 .user-email {
-  font-size: 14px;
-  opacity: 0.9;
+  font-size: 16px;
+  opacity: 0.95;
   margin: 0 0 8px 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-weight: 500;
 }
 
 .user-label {
   font-size: 14px;
   opacity: 0.85;
   margin: 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
+// ===== Stats Card =====
 .stats-card {
   margin: 20px 16px;
   background: white;
@@ -59,26 +180,32 @@
   align-items: center;
   gap: 16px;
   cursor: pointer;
+  transition: transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
 }
 
 .stat-icon {
   font-size: 32px;
-  color: #667eea;
+  color: #3b82f6;
 }
 
 .stat-info h3 {
   margin: 0;
   font-size: 22px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #1e293b;
 }
 
 .stat-info p {
   margin: 2px 0 0 0;
   font-size: 13px;
-  color: #8e8e93;
+  color: #64748b;
 }
 
+// ===== Menu Section =====
 .menu-section {
   margin: 10px 16px;
   background: white;
@@ -93,38 +220,88 @@
   padding: 16px 20px;
   gap: 14px;
   cursor: pointer;
-}
+  transition: background 0.15s ease;
 
-.menu-item:active {
-  background: #f0f0f0;
+  &:active {
+    background: #f1f5f9;
+  }
 }
 
 .menu-icon {
   font-size: 22px;
-  color: #667eea;
+  color: #3b82f6;
 }
 
 .menu-item span {
   flex: 1;
   font-size: 16px;
   font-weight: 500;
-  color: #1a1a1a;
+  color: #1e293b;
 }
 
 .chevron {
   font-size: 18px;
-  color: #c7c7cc;
+  color: #94a3b8;
 }
 
+// ===== Logout Section =====
 .logout-section {
   margin: 30px 16px;
 }
 
 .logout-btn {
-  --background: #ff3b30;
+  --background: linear-gradient(90deg, #ef4444, #dc2626);
   --border-radius: 14px;
-  --box-shadow: none;
+  --box-shadow: 0 4px 16px rgba(239, 68, 68, 0.35);
   height: 50px;
   font-weight: 600;
   font-size: 16px;
+  color: white;
+}
+
+// ===== Loading State =====
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #64748b;
+  font-size: 16px;
+}
+
+// ===== Edit Form =====
+.edit-form {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+
+  .edit-input {
+    --background: rgba(255, 255, 255, 0.9);
+    --border-radius: 12px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --color: #1e293b;
+    --placeholder-color: #64748b;
+    height: 44px;
+    font-size: 15px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .edit-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 8px;
+
+    ion-button {
+      --border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  }
 }

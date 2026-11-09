@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { addIcons } from 'ionicons';
@@ -8,7 +9,10 @@ import {
   logOutOutline, 
   musicalNotes,
   heartOutline,
-  settingsOutline
+  settingsOutline,
+  createOutline,
+  closeCircleOutline,
+  cameraOutline
 } from 'ionicons/icons';
 import { FavoritesService } from '../services/favorites.service';
 import { SupabaseService } from '../services/supabase.service';
@@ -18,7 +22,7 @@ import { SupabaseService } from '../services/supabase.service';
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss'],
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class ProfilePage implements OnInit {
@@ -28,6 +32,15 @@ export class ProfilePage implements OnInit {
   favoritesCount: number = 0;
   isLoading: boolean = false;
   isSupabaseConfigured: boolean = false;
+  
+  // Edit mode
+  isEditMode: boolean = false;
+  editUsername: string = '';
+  editEmail: string = '';
+  
+  // Profile picture
+  profilePicture: string = '';
+  tempProfilePicture: string = ''; // Temporary preview
 
   constructor(
     private router: Router,
@@ -39,7 +52,10 @@ export class ProfilePage implements OnInit {
       logOutOutline, 
       musicalNotes,
       heartOutline,
-      settingsOutline
+      settingsOutline,
+      createOutline,
+      closeCircleOutline,
+      cameraOutline
     });
     
     // Check if Supabase is configured
@@ -111,13 +127,65 @@ export class ProfilePage implements OnInit {
   loadFromLocalStorage() {
     console.log('Loading from localStorage...');
     const currentUser = localStorage.getItem('currentUser');
+    const savedUsername = localStorage.getItem('username');
+    
     if (currentUser) {
-      this.username = currentUser;
       this.email = currentUser;
+      this.username = savedUsername || currentUser;
     } else {
       this.username = 'Guest';
       this.email = '';
     }
+    
+    // Load profile picture from localStorage
+    this.profilePicture = localStorage.getItem('profilePicture') || '';
+  }
+
+  enableEditMode() {
+    this.isEditMode = true;
+    this.editUsername = this.username;
+    this.editEmail = this.email;
+    this.tempProfilePicture = this.profilePicture; // Copy current picture
+  }
+
+  cancelEdit() {
+    this.isEditMode = false;
+    this.editUsername = '';
+    this.editEmail = '';
+    this.tempProfilePicture = ''; // Clear temporary
+  }
+
+  saveProfile() {
+    if (!this.editUsername?.trim()) {
+      return;
+    }
+
+    this.username = this.editUsername.trim();
+    this.email = this.editEmail?.trim() || this.email;
+    this.profilePicture = this.tempProfilePicture; // Apply temporary picture
+    
+    // Save to localStorage
+    localStorage.setItem('currentUser', this.email);
+    localStorage.setItem('username', this.username);
+    localStorage.setItem('profilePicture', this.profilePicture);
+    
+    this.isEditMode = false;
+    this.tempProfilePicture = '';
+  }
+
+  onFileChange(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.tempProfilePicture = e.target.result; // Save to temporary
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  removeProfilePicture() {
+    this.tempProfilePicture = ''; // Clear temporary only
   }
 
   goToFavorites() {
@@ -127,6 +195,11 @@ export class ProfilePage implements OnInit {
   async logout() {
     // Always clear localStorage
     localStorage.removeItem('currentUser');
+    localStorage.removeItem('username');
+    localStorage.removeItem('profilePicture');
+    
+    // Clear local variables
+    this.tempProfilePicture = '';
     
     if (this.isSupabaseConfigured) {
       try {
