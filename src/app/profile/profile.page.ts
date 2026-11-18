@@ -12,7 +12,8 @@ import {
   settingsOutline,
   createOutline,
   closeCircleOutline,
-  cameraOutline
+  cameraOutline,
+  chevronForward
 } from 'ionicons/icons';
 import { FavoritesService } from '../services/favorites.service';
 import { SupabaseService } from '../services/supabase.service';
@@ -36,7 +37,6 @@ export class ProfilePage implements OnInit {
   // Edit mode
   isEditMode: boolean = false;
   editUsername: string = '';
-  editEmail: string = '';
   
   // Profile picture
   profilePicture: string = '';
@@ -55,7 +55,8 @@ export class ProfilePage implements OnInit {
       settingsOutline,
       createOutline,
       closeCircleOutline,
-      cameraOutline
+      cameraOutline,
+      chevronForward
     });
     
     // Check if Supabase is configured
@@ -85,7 +86,7 @@ export class ProfilePage implements OnInit {
   async loadUserData() {
     this.isLoading = true;
     
-    // Always load from localStorage first (set during login/register)
+    // Always load from localStorage first
     this.loadFromLocalStorage();
     
     // If Supabase is configured, also try to get profile data
@@ -98,75 +99,68 @@ export class ProfilePage implements OnInit {
   }
 
   async loadFromSupabase() {
-    console.log('Loading from Supabase...');
     try {
       const session = await this.supabaseService.getSession();
-      console.log('Current session:', session);
       
       if (session?.user) {
-        // Use Supabase email if available, otherwise keep localStorage email
         this.email = session.user.email || this.email;
         
         const { data, error } = await this.supabaseService.getUserProfile(session.user.id);
-        console.log('User profile data:', data);
-        console.log('Profile error:', error);
         
-        if (data && !error) {
+        // if username not in localStorage only get from Supabase
+        const savedUsername = localStorage.getItem('username');
+        if (!savedUsername && data && !error) {
           this.username = data.username || this.email.split('@')[0];
-        } else {
-          this.username = this.email.split('@')[0];
+          localStorage.setItem('username', this.username);
         }
       }
-      // If no session, keep localStorage values
     } catch (error) {
       console.error('Error loading from Supabase:', error);
-      // Keep localStorage values on error
+    }
+    
+    // LocalStorage give priority to username if it is exists in localdatabase
+    const savedUsername = localStorage.getItem('username');
+    if (savedUsername) {
+      this.username = savedUsername;
     }
   }
 
   loadFromLocalStorage() {
-    console.log('Loading from localStorage...');
     const currentUser = localStorage.getItem('currentUser');
     const savedUsername = localStorage.getItem('username');
     
     if (currentUser) {
       this.email = currentUser;
-      this.username = savedUsername || currentUser;
+      // if has saved username use it, if not first part of the email 
+      this.username = savedUsername || currentUser.split('@')[0];
     } else {
       this.username = 'Guest';
       this.email = '';
     }
     
-    // Load profile picture from localStorage
     this.profilePicture = localStorage.getItem('profilePicture') || '';
   }
 
   enableEditMode() {
     this.isEditMode = true;
-    this.editUsername = this.username;
-    this.editEmail = this.email;
-    this.tempProfilePicture = this.profilePicture; // Copy current picture
+    this.editUsername = this.username === this.email ? '' : this.username;
+    this.tempProfilePicture = this.profilePicture;
   }
 
   cancelEdit() {
     this.isEditMode = false;
     this.editUsername = '';
-    this.editEmail = '';
-    this.tempProfilePicture = ''; // Clear temporary
+    this.tempProfilePicture = '';
   }
 
   saveProfile() {
-    if (!this.editUsername?.trim()) {
-      return;
+    // if enter new name save it
+    if (this.editUsername && this.editUsername.trim() !== '') {
+      this.username = this.editUsername.trim();
+      localStorage.setItem('username', this.username);
     }
-
-    this.username = this.editUsername.trim();
-    this.email = this.editEmail?.trim() || this.email;
-    this.profilePicture = this.tempProfilePicture; // Apply temporary picture
     
-    // Save to localStorage
-    localStorage.setItem('currentUser', this.email);
-    localStorage.setItem('username', this.username);
+    this.profilePicture = this.tempProfilePicture;
     localStorage.setItem('profilePicture', this.profilePicture);
     
     this.isEditMode = false;
@@ -178,14 +172,14 @@ export class ProfilePage implements OnInit {
     if (file) {
       const reader = new FileReader();
       reader.onload = (e: any) => {
-        this.tempProfilePicture = e.target.result; // Save to temporary
+        this.tempProfilePicture = e.target.result;
       };
       reader.readAsDataURL(file);
     }
   }
 
   removeProfilePicture() {
-    this.tempProfilePicture = ''; // Clear temporary only
+    this.tempProfilePicture = '';
   }
 
   goToFavorites() {
@@ -193,26 +187,19 @@ export class ProfilePage implements OnInit {
   }
 
   async logout() {
-    // Always clear localStorage
     localStorage.removeItem('currentUser');
     localStorage.removeItem('username');
     localStorage.removeItem('profilePicture');
     
-    // Clear local variables
     this.tempProfilePicture = '';
     
     if (this.isSupabaseConfigured) {
       try {
-        const { error } = await this.supabaseService.signOut();
-        if (!error) {
-          this.router.navigateByUrl('/login');
-        }
+        await this.supabaseService.signOut();
       } catch (error) {
         console.error('Supabase logout error:', error);
-        this.router.navigateByUrl('/login');
       }
-    } else {
-      this.router.navigateByUrl('/login');
     }
+    this.router.navigateByUrl('/login');
   }
 }
