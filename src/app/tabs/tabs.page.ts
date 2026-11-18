@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, Router } from '@angular/router';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { addIcons } from 'ionicons';
 import { home, heartOutline, personOutline } from 'ionicons/icons';
@@ -13,7 +13,14 @@ import { home, heartOutline, personOutline } from 'ionicons/icons';
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class TabsPage {
-  constructor() {
+  currentTab: string = 'home';
+
+  constructor(private router: Router) {
     addIcons({ home, heartOutline, personOutline });
+  }
+
+  navigateTo(tab: string) {
+    this.currentTab = tab;
+    this.router.navigateByUrl(`/tabs/${tab}`);
   }
 }
