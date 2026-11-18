@@ -21,6 +21,8 @@
     <div class="profile-hero">
       <div class="hero-overlay"></div>
       <div class="profile-header-content">
+        
+        <!-- Avatar View Mode -->
         <div class="avatar" *ngIf="!isEditMode">
           <img *ngIf="profilePicture" [src]="profilePicture" class="avatar-image" />
           <ion-icon *ngIf="!profilePicture" name="person-circle-outline" class="avatar-icon"></ion-icon>
@@ -37,29 +39,23 @@
           <ion-icon *ngIf="tempProfilePicture" name="close-circle-outline" class="remove-picture" (click)="removeProfilePicture()"></ion-icon>
         </div>
 
-        <!-- View Mode -->
+        <!-- View Mode Text -->
         <div *ngIf="!isEditMode">
-          <h1 class="username">{{ username }}</h1>
+          <h1 class="username">{{ (username && username !== 'Guest') ? username : email }}</h1>
           <p class="user-email" *ngIf="email">{{ email }}</p>
           <p class="user-label" *ngIf="!email">Mood Music User</p>
         </div>
 
-        <!-- Edit Mode -->
+        <!-- Edit Mode Form -->
         <div *ngIf="isEditMode" class="edit-form">
-          <ion-input
-            class="edit-input"
+          <input
+            class="edit-input custom-text-input"
             name="editUsername"
             [(ngModel)]="editUsername"
             placeholder="Username"
-            type="text">
-          </ion-input>
-          <ion-input
-            class="edit-input"
-            name="editEmail"
-            [(ngModel)]="editEmail"
-            placeholder="Email"
-            type="email">
-          </ion-input>
+            type="text"
+            style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ccc; background: rgba(255,255,255,0.9); color: #000;"
+          />
           <div class="edit-buttons">
             <ion-button size="small" fill="outline" (click)="cancelEdit()">
               Cancel
@@ -69,12 +65,13 @@
             </ion-button>
           </div>
         </div>
+
       </div>
     </div>
 
     <!-- Stats -->
     <div class="stats-card">
-      <div class="stat-item" (click)="goToFavorites()">
+      <div class="stat-item">
         <ion-icon name="heart-outline" class="stat-icon"></ion-icon>
         <div class="stat-info">
           <h3>{{ favoritesCount }}</h3>
@@ -99,6 +96,7 @@
         Logout
       </ion-button>
     </div>
+
   </div>
 
 </ion-content>
